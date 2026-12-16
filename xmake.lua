@@ -6,7 +6,7 @@
 -- 出现多个 (版本, configs) 不同的 libca 实例。
 
 set_project("libdex")
-set_version("0.0.1")
+set_version("0.0.2")
 set_license("MIT")
 set_languages("cxx17")
 set_allowedplats("windows", "linux", "macosx")
@@ -30,14 +30,14 @@ option_end()
 
 -- 模块集与 mjbase/mjt 的 LUIOX_LIBCA_MODULES 保持一致。libjstr 包定义把
 -- libca 钉在同一超集上；这里取同一份，requireconfs 只负责版本收敛。
-LUIOX_LIBCA_VERSION = "0.0.16"
+LUIOX_LIBCA_VERSION = "0.0.17"
 LUIOX_LIBCA_MODULES = "core,crypto,str,fs,env,io,json,net,http,process,opt,thread,log,zip,resources,i18n,test"
 
 if has_config("with_tests") then
     add_requires("gtest")
 end
 add_requires("libca " .. LUIOX_LIBCA_VERSION, {configs = {modules = LUIOX_LIBCA_MODULES}})
-add_requires("libjstr 0.0.4")
+add_requires("libjstr 0.0.5")
 add_requireconfs("libjstr.libca", {version = LUIOX_LIBCA_VERSION, configs = {modules = LUIOX_LIBCA_MODULES}})
 -- libca_zip 的消费方自带 zlib（libca 包不传递声明，libjstr 的包定义声明了它）。
 add_requires("zlib")
