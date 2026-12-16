@@ -6,7 +6,7 @@ namespace dex {
 
 const char* get_lib_version() noexcept
 {
-    return "0.0.1";
+    return "0.0.2";
 }
 
 }   // namespace dex
